@@ -29,24 +29,25 @@ public class AppointmentBook
             if(isMinuteFree(period,i))
             {
                 block++;
-                if(block == duration)
+                if (block == duration)
                 {
                     return i - duration + 1;
-                }
-                else
-                {
-                    return -1;
-                }
+                } else block = 0;
             }
         }
-        return 0;
+        return -1;
     }
-    public boolean makeAppointment(int startPeriod, int endPeriod, int duration)
+        public boolean makeAppointment(int startPeriod, int endPeriod, int duration)
     {
         schedule = new boolean[8][60];
-        for(int i = startperiod; i <= endPeriod; i++)
+        for(int i = startPeriod; i <= endPeriod; i++)
         {
             int freeBlock = findFreeBlock(i, duration);
+            if (freeBlock > -1)
+            {
+                reserveBlock(i, freeBlock, duration);
+                return true;
+            }
         }
         return false;
     }
