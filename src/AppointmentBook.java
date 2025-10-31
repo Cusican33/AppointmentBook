@@ -39,7 +39,7 @@ public class AppointmentBook
         }
         return -1;
     }
-        public boolean makeAppointment(int startPeriod, int endPeriod, int duration)
+    public boolean makeAppointment(int startPeriod, int endPeriod, int duration)
     {
         for(int i = startPeriod; i <= endPeriod; i++)
         {
